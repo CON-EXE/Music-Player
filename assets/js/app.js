@@ -7,7 +7,9 @@ const checkbox = document.getElementById('play-pause');
 const prev = document.querySelector('.back');
 const next = document.querySelector('.forward');
 const songInput = document.getElementById('select')
+const coverDisplay = document.querySelector('.cover');
 const nameDisplay = document.querySelector('.song-name');
+const artistDisplay = document.querySelector('.artist-name');
 const volumeControl = document.getElementById('volume');
 const progress = document.getElementById('progress');
 const currentDisplay = document.querySelector('.current');
@@ -24,10 +26,26 @@ songInput.addEventListener('change', (event) => {
     currentSong = event.target.files[0];
 
     if (currentSong) {
+        jsmediatags.read(currentSong, {
+            onSuccess: function(tag) {
+                
+                const data = tag.tags.picture.data;
+                const format = tag.tags.picture.format;
+                let base64String = "";
+
+                for (let i = 0; i < data.length; i++)
+                    base64String += String.fromCharCode(data[i]);
+
+                coverDisplay.style.backgroundImage = `url(data:${format};base64,${window.btoa(base64String)})`;
+                nameDisplay.textContent = tag.tags.title;
+                artistDisplay.textContent = tag.tags.artist;
+            }
+        });
+
         const fileUrl = URL.createObjectURL(currentSong);
         audio.src = fileUrl;
         audio.volume = volumeControl.value / 100;
-        nameDisplay.innerText = currentSong.name;
+        // nameDisplay.innerText = currentSong.name;
         progress.value = 0;
 
         audio.addEventListener('loadedmetadata', () => {
