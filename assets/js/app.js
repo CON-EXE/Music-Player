@@ -1,4 +1,5 @@
 'use strict'
+const jsmediatags = window.jsmediatags;
 
 const audio = document.getElementById('audio');
 const playPause = document.getElementById('play-pause-label');

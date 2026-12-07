@@ -28,11 +28,29 @@ main {
   height: 100dvh;
 }
 
-.name-container {
+.info-container {
   height: 100%;
-  display: grid;
+  width: 100%;
+  display: flex;
   justify-content: center;
-  place-items: center;
+  align-items: center;
+
+  div {
+    display: grid;
+    justify-content: center;
+  }
+}
+
+.cover-container {
+  width: 100%;
+}
+
+.cover {
+  width: 300px;
+  height: 300px;
+  border: 1px solid #fff;
+  background-position: center;
+  background-size: cover;
 }
 
 .controller-container {
